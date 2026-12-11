@@ -26,10 +26,6 @@ CELEBRACOES = {
         "nome": "Dia Mundial da Ciência pela Paz e pelo Desenvolvimento",
         "imagem": "banners/ciencia/dia-mundial-da-ciencia.svg",
     },
-    (11, 13): {
-        "nome": "Sexta-feira 13",
-        "imagem": "banners/Sexta-feira-13.png",
-    },
     (11, 15): {
         "nome": "Proclamação da República",
         "imagem": "banners/proclamacao-republica.png",
@@ -74,6 +70,12 @@ def verificar_imagem(url):
 def selecionar_celebracao(data_atual):
     """Retorna a celebracao cadastrada para a data informada."""
 
+    if data_atual.day == 13 and data_atual.weekday() == 4:
+        return {
+            "nome": "Sexta-feira 13",
+            "imagem": "banners/Sexta-feira-13.png",
+        }
+
     return CELEBRACOES.get((data_atual.month, data_atual.day))
 
 
@@ -88,6 +90,11 @@ def testar_selecao():
         date(2026, 11, 13),
         date(2026, 11, 15),
         date(2026, 11, 20),
+        date(2026, 12, 10),
+        date(2026, 12, 11),
+        date(2027, 11, 13),
+        date(2027, 8, 13),
+        date(2027, 8, 20),
     ]
 
     for data_teste in datas_teste:
